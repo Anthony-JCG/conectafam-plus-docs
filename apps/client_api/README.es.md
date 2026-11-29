@@ -337,7 +337,8 @@ token.
 
 Obligatorio para **todos** los clientes, también los existentes (sin fila = `pending`). Solo token:
 no necesita acceso activo. Todos los endpoints responden **200** con el mismo cuerpo `Onboarding`;
-**400** `{"error": ...}` si faltan valores o no son válidos, **401** sin token.
+**400** `{"error": ...}` si faltan valores o no son válidos (una medida del paso 3 que no cabe en
+su columna es inválida y de esa petición no se guarda nada, fotos incluidas), **401** sin token.
 
 | Método | Ruta | Cuerpo |
 |---|---|---|
@@ -378,7 +379,12 @@ otra vez el mismo día lo actualiza en lugar de añadir una fila.
     asesor recibe una nota en `ActivityContact` y un web push).
   - **200** `{"measurement": {...}, "created": false}` si el día ya tenía registro (sin nueva
     notificación; `source` sigue diciendo quién lo creó).
-  - **400** JSON no válido, `recorded_on` mal formado o futuro, o un valor no numérico.
+  - **400** si el JSON no es válido, `recorded_on` está mal formado o es futuro, el valor no es
+    un número o se sale de su rango. No se escribe nada. El cuerpo es `{"error": "..."}` y el
+    texto nombra el campo (por ejemplo `thigh must be between -9999.9 and 9999.9.`). `weight`,
+    `waist`, `abdomen`, `hip`, `thigh` y `calf` tienen que caber en la columna (1 decimal, de
+    -9999.9 a 9999.9). `body_fat_pct` va de 2 a 75 y `muscle_mass_kg` de 10 a 150, también con 1
+    decimal como máximo.
 
 Segundo guardado del día (`abdomen` ya estaba guardado y se mantiene). `chest` y `arm` ya no se
 envían ni se aceptan; los valores antiguos se conservan en la base de datos:

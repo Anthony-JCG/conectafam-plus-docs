@@ -333,7 +333,8 @@ ends, access goes back to `none`, so the response has `access_status: "none"`, `
 
 Mandatory for **every** client, existing ones included (no row = `pending`). Token only: it does
 not need active access. Every endpoint answers **200** with the same `Onboarding` body; **400**
-`{"error": ...}` for missing / invalid values, **401** without a token.
+`{"error": ...}` for missing / invalid values (a step 3 measure that does not fit its column is
+invalid and nothing from that request is saved, photos included), **401** without a token.
 
 | Method | Path | Body |
 |---|---|---|
@@ -391,7 +392,11 @@ updates it instead of adding a row.
     the advisor gets an `ActivityContact` note and a web push).
   - **200** `{"measurement": {...}, "created": false}` when the day already had a record (no new
     notification; `source` keeps who created it).
-  - **400** invalid JSON, bad / future `recorded_on`, or a non-numeric value.
+  - **400** `{"error": "<field> must be ..."}` for invalid JSON, a bad or future `recorded_on`, a
+    non-numeric value, or a value outside its range. Nothing is written when a value is rejected.
+    `weight`, `waist`, `abdomen`, `hip`, `thigh` and `calf` must fit the decimal column (1 decimal
+    place, -9999.9 to 9999.9). `body_fat_pct` is 2–75 and `muscle_mass_kg` is 10–150, also with at
+    most 1 decimal place.
 
 Second save of the day (`abdomen` was saved earlier and stays). `chest` and `arm` are no longer
 sent nor accepted; old values are kept in the database:
