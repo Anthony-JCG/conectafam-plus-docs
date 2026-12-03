@@ -50,7 +50,7 @@ Las constantes de dominio compartidas entre apps viven en `const.py`:
 | `files.py` | `process_image_to_webp`, `process_video_to_hls` y los hooks `process_*_field_if_changed` llamados desde `Model.save()`; nombres de archivo por hash de contenido y borrado del árbol de almacenamiento |
 | `redis_bd.py` | `redis_get/set/delete_key/delete_pattern`, `acquire_processing_flag`, `release_processing_flag`, `processing_flag_exists` |
 | `notifications.py` | `push_notification`, `notify_downline`, `send_personal_notification`, registro de suscripciones |
-| `web_fcm.py` | `send_web_push_to_token`, `is_web_fcm_ready` — entrega por Firebase Cloud Messaging |
+| `web_fcm.py` | `send_web_push_to_token`, `is_web_fcm_ready` — web push FCM solo-data (la URL de clic va en `data.url`; se omite `webpush.fcm_options.link` porque los mensajes data no lo admiten) |
 | `fcm_errors.py` | Clasifica fallos FCM: token obsoleto (`Unregistered`, o `INVALID_ARGUMENT` cuyo cuerpo nombra el registration token — mensaje principal, `LocalizedMessage` o `message.token`), transitorio (reintento) u otro (token conservado; el log incluye status y message de FCM); backoff `fcm_retry_countdown` |
 | `fcm_observability.py` | `report_fcm_event` — reenvía anomalías FCM a Sentry |
 | `htmx.py` | `attach_toast_trigger(response, message)` y `htmx_error_response(msg, status=422)` — el contrato de respuesta HTMX usado en todo el proyecto |
