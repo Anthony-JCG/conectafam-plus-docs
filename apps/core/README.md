@@ -48,7 +48,7 @@ Domain constants shared across apps live in `const.py`:
 | `files.py` | `process_image_to_webp`, `process_video_to_hls`, and the `process_*_field_if_changed` hooks called from `Model.save()`; content-hash file naming and storage-tree deletion |
 | `redis_bd.py` | `redis_get/set/delete_key/delete_pattern`, `acquire_processing_flag`, `release_processing_flag`, `processing_flag_exists` |
 | `notifications.py` | `push_notification`, `notify_downline`, `send_personal_notification`, subscription registry |
-| `web_fcm.py` | `send_web_push_to_token`, `is_web_fcm_ready` — Firebase Cloud Messaging delivery |
+| `web_fcm.py` | `send_web_push_to_token`, `is_web_fcm_ready` — data-only FCM web push (click URL in `data.url`; `webpush.fcm_options.link` is omitted because data messages do not support it) |
 | `fcm_errors.py` | Classifies FCM failures: stale token (`Unregistered`, or `INVALID_ARGUMENT` whose body names the registration token — top-level message, `LocalizedMessage`, or `message.token`), transient (retry), or other (token kept; the log includes FCM status and message); `fcm_retry_countdown` backoff |
 | `fcm_observability.py` | `report_fcm_event` — forwards FCM anomalies to Sentry |
 | `htmx.py` | `attach_toast_trigger(response, message)` and `htmx_error_response(msg, status=422)` — the HTMX response contract used across the project |
