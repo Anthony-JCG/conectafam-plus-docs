@@ -1,5 +1,19 @@
 # Changelog
 
+## [7.4.0](https://github.com/Anthony-JCG/conectafam-plus/compare/v7.3.5...v7.4.0) (2026-12-07)
+
+
+### Features
+
+* **client_area:** show pack pvp only on assessment pdf ([#390](https://github.com/Anthony-JCG/conectafam-plus/issues/390)) ([06a8481](https://github.com/Anthony-JCG/conectafam-plus/commit/06a8481ae795f69022aa72e1466f982784452b43))
+
+
+### Bug Fixes
+
+* **client_area:** validate measurement value ranges ([#386](https://github.com/Anthony-JCG/conectafam-plus/issues/386)) ([d3f68c8](https://github.com/Anthony-JCG/conectafam-plus/commit/d3f68c8be1f073cbe9d3cc9fcdf8d940fbc5e401))
+* **fcm:** drop link on data-only web push ([#388](https://github.com/Anthony-JCG/conectafam-plus/issues/388)) ([dd71a41](https://github.com/Anthony-JCG/conectafam-plus/commit/dd71a4183338c8df57078c2c719d61491c69e1e0))
+* **fcm:** stop alerting on empty push payload ([#389](https://github.com/Anthony-JCG/conectafam-plus/issues/389)) ([a702ee4](https://github.com/Anthony-JCG/conectafam-plus/commit/a702ee42196538904ecc3e9c403719af091962c5))
+
 ## [7.3.5](https://github.com/Anthony-JCG/conectafam-plus/compare/v7.3.4...v7.3.5) (2026-11-27)
 
 
