@@ -1,5 +1,13 @@
 # Changelog
 
+## [7.5.0](https://github.com/Anthony-JCG/conectafam-plus/compare/v7.4.0...v7.5.0) (2026-12-08)
+
+
+### Features
+
+* **client_area:** remind advisors of program follow-ups ([#393](https://github.com/Anthony-JCG/conectafam-plus/issues/393)) ([fcc3b3e](https://github.com/Anthony-JCG/conectafam-plus/commit/fcc3b3efe9880f746f59e3df77b4ede7ba5d0493))
+* **communication:** export contacts to excel ([#391](https://github.com/Anthony-JCG/conectafam-plus/issues/391)) ([f974948](https://github.com/Anthony-JCG/conectafam-plus/commit/f974948830cb3cb91fc102f9a6b3ba03700203ec))
+
 ## [7.4.0](https://github.com/Anthony-JCG/conectafam-plus/compare/v7.3.5...v7.4.0) (2026-12-07)
 
 
