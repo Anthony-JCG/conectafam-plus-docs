@@ -187,7 +187,8 @@ Los programas son de la **asignación del cliente**, no del asesor:
 Una plantilla es una **carpeta directamente dentro de Videoteca** (las plantillas se crean en el
 board, no en el panel). Cada elemento es un **Contenido de academia** del board (tipo `academy`, ver
 el README de `apps/boards`): disponibilidad (Siempre / Día N, `BoardItem.unlock_day`), un enlace de
-YouTube, un texto y un adjunto PDF / imagen, que se editan con `forms.AcademyContentForm`.
+YouTube, un texto y un adjunto PDF / imagen (o un vídeo MP4 en lugar del enlace, `allow_video`), que se editan
+con `forms.AcademyContentForm`.
 
 | Plantilla | Dónde | Quién puede asignarla |
 |---|---|---|
