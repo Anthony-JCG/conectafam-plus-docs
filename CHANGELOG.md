@@ -1,5 +1,13 @@
 # Changelog
 
+## [7.6.1](https://github.com/Anthony-JCG/conectafam-plus/compare/v7.6.0...v7.6.1) (2026-12-09)
+
+
+### Bug Fixes
+
+* **client_area:** choose youtube or an mp4 on academy ([#399](https://github.com/Anthony-JCG/conectafam-plus/issues/399)) ([c56e5fc](https://github.com/Anthony-JCG/conectafam-plus/commit/c56e5fc80d89b86d73f0603968a6f43c46d717fc))
+* **client_area:** drop prices from assessment packs ([#396](https://github.com/Anthony-JCG/conectafam-plus/issues/396)) ([f614f82](https://github.com/Anthony-JCG/conectafam-plus/commit/f614f8275b9b685b456c2657f24cd8942264e7b3))
+
 ## [7.6.0](https://github.com/Anthony-JCG/conectafam-plus/compare/v7.5.0...v7.6.0) (2026-12-09)
 
 
