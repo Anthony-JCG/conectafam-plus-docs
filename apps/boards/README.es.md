@@ -27,7 +27,7 @@ Relación con las apps núcleo:
 |---|---|
 | `Board` | Contenedor del usuario: título, imagen de portada, orden, `share_token`, `allow_duplicate_on_share`, `is_public`, `is_client_area`. FK → `users.User` |
 | `BoardFolder` | Carpetas anidables (`parent` FK → self), ordenables en el mosaico. FK opcional `catalog_folder` → `BoardFolder` para las carpetas sombra del área de clientes |
-| `BoardItem` | Elemento del mosaico. Tipos: `text`, `image`, `link`, `video`, `voice`, `pdf`, `youtube`, `page`, `academy` (solo en la Videoteca del área de clientes, ver abajo). Archivos hasta 10 MB. FK opcional → `landing.LandingPage`; `unlock_day` (disponibilidad en la academia, `0` = siempre) |
+| `BoardItem` | Elemento del mosaico. Tipos: `text`, `image`, `link`, `video`, `voice`, `pdf`, `youtube`, `page`, `academy` (solo en la Videoteca del área de clientes, ver abajo). Archivos hasta 25 MB (`BOARD_MAX_FILE_SIZE`). FK opcional → `landing.LandingPage`; `unlock_day` (disponibilidad en la academia, `0` = siempre) |
 | `BoardCollaborator` | Usuario invitado. Los colaboradores PRO+ tienen acceso de lectura y edición; los colaboradores Basic son de solo lectura. Único en `(board, user)` |
 | `BoardLibraryEntry` | Referencia a un tablero compartido guardado en la biblioteca propia (solo lectura) |
 | `BoardDeleteLog` | Registro append-only de tableros eliminados de forma permanente. `board_id` / `user_id` son enteros simples porque la fila `Board` ya no existe. También guarda `is_public` y `audience_user_ids` para avisar solo a quien podía ver el tablero. Lo consume **solo** el endpoint de delta-sync de la keyboard API para que los clientes móviles sepan qué purgar |
@@ -116,8 +116,12 @@ Videoteca solo guarda **plantillas de academia** (las usa `client_area`, ver su 
   `client_area_folder_locked`, `save_board_folder` responde 403 dentro de una plantilla, y
   `build_board_detail_context` expone `can_add_folder` para que `board-detail.html` oculte "Carpeta".
 - Un contenido de academia tiene disponibilidad (`unlock_day`: Siempre / Día N), un enlace de YouTube
-  (`url`), un texto (`text_content`) y un adjunto PDF / imagen (`file`); hace falta algún contenido. El
-  modal usa `client_area.forms.AcademyContentForm` (`forms.board_item_form_class`); `item-modal.js`
+  (`url`), un texto (`text_content`) y un adjunto PDF / imagen (`file`); hace falta algún contenido. Con `allow_video` (`board_permissions.user_can_upload_academy_video`,
+  que pasan `load_board_item_form` y `save_item`) el archivo puede ser en cambio un vídeo MP4
+  (`BoardItem.has_video_file`), que excluye el enlace: su ficha lleva `video_file_url` y
+  `item-viewer.js` lo reproduce. El botón de papelera de `form-model.html` envía `remove_file=1`, que
+  `save_item` atiende en ese caso (`remove_file` del formulario), así se puede quitar el archivo para
+  usar un enlace. El modal usa `client_area.forms.AcademyContentForm` (`forms.board_item_form_class`); `item-modal.js`
   desactiva el día mientras "Siempre" está marcado. Si el título se deja vacío se usa el del vídeo de
   YouTube, y su ficha muestra la miniatura de YouTube (si no, el icono `bi-mortarboard` de `mosaic.js`);
   `item-viewer.js` muestra el reproductor, el texto y el enlace al adjunto.
@@ -335,7 +339,7 @@ JS modular en `static/js/`: `api`, `mosaic`, `item-modal`, `item-viewer`, `board
 |---|---|
 | `REDIS_URL`, `REDIS_KEY_PREFIX` | Caché del mosaico e índice de búsqueda por usuario |
 | `FFMPEG`, `FFPROBE` | Conversión de grabaciones de voz (WebM → MP3) |
-| `DATA_UPLOAD_MAX_MEMORY_SIZE`, `FILE_UPLOAD_MAX_MEMORY_SIZE` | Subidas de elementos (tope de 10 MB aplicado en el modelo) |
+| `DATA_UPLOAD_MAX_MEMORY_SIZE`, `FILE_UPLOAD_MAX_MEMORY_SIZE` | Subidas de elementos (tope de 25 MB, `BOARD_MAX_FILE_SIZE`, aplicado en el modelo) |
 | `R2_*` | Archivos de elementos y portadas van a Cloudflare R2 mediante el backend global `STORAGES` configurado por `core.storage_config` |
 
 Servicios externos: Redis (caché e índice de búsqueda), Celery (notificaciones de sync móvil vía

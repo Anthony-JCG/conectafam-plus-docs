@@ -26,7 +26,7 @@ Relationship to the core apps:
 |---|---|
 | `Board` | User container: title, cover image, order, `share_token`, `allow_duplicate_on_share`, `is_public`, `is_client_area`. FK → `users.User` |
 | `BoardFolder` | Nestable folders (`parent` FK → self), sortable in the mosaic. Optional `catalog_folder` FK → `BoardFolder` for client-area shadow folders |
-| `BoardItem` | Mosaic element. Types: `text`, `image`, `link`, `video`, `voice`, `pdf`, `youtube`, `page`, `academy` (client-area Videoteca only, see below). Files up to 10 MB. Optional FK → `landing.LandingPage`; `unlock_day` (academy availability, `0` = siempre) |
+| `BoardItem` | Mosaic element. Types: `text`, `image`, `link`, `video`, `voice`, `pdf`, `youtube`, `page`, `academy` (client-area Videoteca only, see below). Files up to 25 MB (`BOARD_MAX_FILE_SIZE`). Optional FK → `landing.LandingPage`; `unlock_day` (academy availability, `0` = siempre) |
 | `BoardCollaborator` | Invited user. PRO+ collaborators have read+edit access; Basic collaborators are view-only. Unique on `(board, user)` |
 | `BoardLibraryEntry` | Reference to a shared board saved into the user's own library (read-only) |
 | `BoardDeleteLog` | Append-only log of permanently deleted boards. `board_id` / `user_id` are plain integers because the `Board` row is already gone. It also stores `is_public` and `audience_user_ids` so only users who could see the board are told. Consumed **only** by the keyboard API delta-sync endpoint so mobile clients know what to purge |
@@ -114,7 +114,11 @@ Videoteca only holds **academy templates** (used by `client_area`, see its READM
   makes `save_board_folder` answer 403 inside a template, and `build_board_detail_context` exposes
   `can_add_folder` so `board-detail.html` hides "Carpeta" there.
 - An academy content has availability (`unlock_day`: Siempre / Día N), a YouTube link (`url`), a text
-  (`text_content`) and a PDF / image attachment (`file`); some content is required. The modal uses
+  (`text_content`) and a PDF / image attachment (`file`); some content is required. With `allow_video` (`board_permissions.user_can_upload_academy_video`,
+  passed by `load_board_item_form` and `save_item`) the file may instead be an MP4 video
+  (`BoardItem.has_video_file`), which excludes the link: its tile carries `video_file_url` and
+  `item-viewer.js` plays it. The trash button of `form-model.html` posts `remove_file=1`, which
+  `save_item` honors there (`remove_file` of the form), so the file can be dropped to use a link. The modal uses
   `client_area.forms.AcademyContentForm` (`forms.board_item_form_class`); `item-modal.js` disables the
   day while "Siempre" is checked. Its title is the YouTube title when left empty, and its tile shows
   the YouTube thumbnail (`mosaic.js` icon `bi-mortarboard` otherwise); `item-viewer.js` shows the
@@ -331,7 +335,7 @@ Modular JS in `static/js/`: `api`, `mosaic`, `item-modal`, `item-viewer`, `board
 |---|---|
 | `REDIS_URL`, `REDIS_KEY_PREFIX` | Mosaic cache and per-user search index |
 | `FFMPEG`, `FFPROBE` | Voice recording conversion (WebM → MP3) |
-| `DATA_UPLOAD_MAX_MEMORY_SIZE`, `FILE_UPLOAD_MAX_MEMORY_SIZE` | Item uploads (10 MB cap enforced in the model) |
+| `DATA_UPLOAD_MAX_MEMORY_SIZE`, `FILE_UPLOAD_MAX_MEMORY_SIZE` | Item uploads (25 MB cap, `BOARD_MAX_FILE_SIZE`, enforced in the model) |
 | `R2_*` | Item files and covers land on Cloudflare R2 through the global `STORAGES` backend configured by `core.storage_config` |
 
 External services: Redis (cache and search index), Celery (mobile sync notifications via

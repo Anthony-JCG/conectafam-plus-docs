@@ -228,7 +228,8 @@ of its type when it is still empty:
 
 Lessons of a **template program** (the advisor assigned a Videoteca template) read the template's
 academy content live: `video_url` is its YouTube link, `text` its text and `attachment_url` its
-attachment; `video_file_url` is always `""` for them. Contents added to the template show up as new
+attachment. When its file is a video, `video_file_url` is that file and `video_url` and `attachment_url`
+are `""`, so the app never shows it twice; otherwise `video_file_url` is `""`. Contents added to the template show up as new
 lessons (new ids) on the next request; a content removed from the template, or hidden for this
 client, is no longer listed and its detail answers `404`.
 

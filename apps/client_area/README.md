@@ -172,7 +172,8 @@ Programs belong to the **client's assignment**, not to the advisor:
 A template is a **folder right inside Videoteca** (the board, not the pane, is where templates are
 made). Each of its elements is a **Contenido de academia** board item (`academy` type, see the
 `apps/boards` README): availability (Siempre / Día N, `BoardItem.unlock_day`), a YouTube link, a
-text and a PDF / image attachment, edited with `forms.AcademyContentForm`.
+text and a PDF / image attachment (or an MP4 video instead of the link, `allow_video`), edited with
+`forms.AcademyContentForm`.
 
 | Template | Where | Who can assign it |
 |---|---|---|

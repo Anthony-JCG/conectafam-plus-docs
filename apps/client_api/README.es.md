@@ -231,7 +231,8 @@ contenido rellena la clave de su tipo si sigue vacía:
 
 Las lecciones de un **programa de plantilla** (el asesor asignó una plantilla de Videoteca) leen en
 vivo el contenido de academia de la plantilla: `video_url` es su enlace de YouTube, `text` su texto y
-`attachment_url` su adjunto; en ellas `video_file_url` siempre es `""`. Lo que se añade a la plantilla
+`attachment_url` su adjunto. Si su archivo es un vídeo, `video_file_url` es ese archivo y `video_url` y
+`attachment_url` son `""`, así la app nunca lo muestra dos veces; si no, `video_file_url` es `""`. Lo que se añade a la plantilla
 aparece como lecciones nuevas (ids nuevos) en la siguiente petición; un contenido que se quita de la
 plantilla, o que se oculta a este cliente, deja de listarse y su detalle responde `404`.
 
