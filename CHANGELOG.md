@@ -1,5 +1,12 @@
 # Changelog
 
+## [7.6.0](https://github.com/Anthony-JCG/conectafam-plus/compare/v7.5.0...v7.6.0) (2026-12-09)
+
+
+### Features
+
+* **boards:** allow video files in academy contents ([#394](https://github.com/Anthony-JCG/conectafam-plus/issues/394)) ([349e78b](https://github.com/Anthony-JCG/conectafam-plus/commit/349e78bc6cd9aaa2fad7447191711f94ba6901f4))
+
 ## [7.5.0](https://github.com/Anthony-JCG/conectafam-plus/compare/v7.4.0...v7.5.0) (2026-12-08)
 
 
