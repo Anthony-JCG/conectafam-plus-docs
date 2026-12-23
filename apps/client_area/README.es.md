@@ -5,7 +5,7 @@
 **Área de clientes** del asesor: programas de nutrición y deporte, códigos de acceso, medidas, fotos
 de evolución, productos nutricionales y academia de cada cliente. El consumidor es un
 `ClientProfile` ligado a un `communication.Contact`, no un `users.User` del árbol de patrocinio. La
-app nativa Fam Fit lee estos datos a través de [`apps/client_api`](../client_api/README.es.md).
+app nativa Fam Fit lee estos datos a través de la API JSON de cliente Fam Fit (`apps/client_api` en el repositorio de origen).
 
 Relación con las apps núcleo:
 
@@ -153,8 +153,8 @@ zonas distintas. Nunca `date.today()`:
 
 - Cada `ClientProgramEntry` es una fila (fecha + una celda por columna); el cliente siempre recibe
   el **último archivo de cada columna**: la celda con archivo más reciente por fecha de fila y,
-  después, por id de fila. Es lo que devuelve el endpoint `/program/` de Fam Fit (ver el README de
-  `client_api`).
+  después, por id de fila. Es lo que devuelve el endpoint `/program/` de Fam Fit (ver el paquete
+  `apps/client_api` del repositorio de origen).
 - **Nuevo programa** (`add_program_entry`) añade una fila vacía con la fecha de hoy.
 - `set_program_file(entry, slot, ...)` rellena o sustituye una celda con un archivo subido (se
   guarda en la carpeta del board de su columna, ver [Almacenamiento en el board](#almacenamiento-en-el-board))

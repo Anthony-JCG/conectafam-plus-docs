@@ -83,8 +83,6 @@ nav:
       - links: apps/links/index.md
       - streaming: apps/streaming/index.md
       - pricing: apps/pricing/index.md
-      - keyboard_api: apps/keyboard_api/index.md
-      - client_api: apps/client_api/index.md
   - Infrastructure:
       - Overview: infrastructure/index.md
       - Docker: infrastructure/docker.md

@@ -129,8 +129,8 @@ All are registered in `settings.MIDDLEWARE`, in this order.
 
 There is **no `AUTHENTICATION_BACKENDS` entry**, so Django's default `ModelBackend` applies. The
 multi-account service stores `BACKEND_SESSION_KEY` explicitly when switching accounts. The mobile API
-authenticates separately with its own token scheme (see
-[`apps/keyboard_api/README.md`](../keyboard_api/README.md)).
+authenticates separately with its own token scheme (documented in the origin repo’s
+`apps/keyboard_api` package, not in this docs mirror).
 
 Supporting modules:
 

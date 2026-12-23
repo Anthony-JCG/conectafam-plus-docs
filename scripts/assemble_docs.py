@@ -40,8 +40,6 @@ APPS = (
     "links",
     "streaming",
     "pricing",
-    "keyboard_api",
-    "client_api",
 )
 
 INFRA_FILES = (

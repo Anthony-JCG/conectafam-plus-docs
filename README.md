@@ -65,7 +65,7 @@ cascades.
    ┌───────────────┬───────────────┼───────────────┬───────────────┐
    │               │               │               │               │
  boards        challenge      communication      landing         main
- links          pricing         streaming       training      keyboard_api
+ links          pricing         streaming       training      client_area
                                    │
                     ┌──────────────▼───────────────┐
                     │  apps/users/  →  User        │  central model
@@ -93,7 +93,7 @@ Adoption is progressive — an app gets HTMX during its scheduled refactor:
 
 | Uses HTMX                                    | Does not use HTMX                                                                                        |
 | -------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
-| `boards`, `communication`, `landing`, `main` | `challenge`, `core`, `keyboard_api`, `links`, `pricing`, `streaming`, `training`, `users`, `user_levels` |
+| `boards`, `communication`, `landing`, `main` | `challenge`, `core`, `links`, `pricing`, `streaming`, `training`, `users`, `user_levels` |
 
 
 The shared contract is provided by `core.utils.htmx` (`attach_toast_trigger`, `htmx_error_response`)
@@ -121,9 +121,7 @@ and consumed on the client by the modal lifecycle in `static/js/core.js`. CSRF i
 | [`links`](apps/links/README.md)                 | `/links/`                      | No   | Link Mate — link-in-bio page                                                          |
 | [`streaming`](apps/streaming/README.md)         | `/streaming/`                  | No   | Live sessions with HLS video and post-session conversion                              |
 | [`pricing`](apps/pricing/README.md)             | `/pricing/`                    | No   | Stripe subscriptions, Customer Portal, webhooks, add-ons                                     |
-| [`keyboard_api`](apps/keyboard_api/README.md)   | `/api/keyboard/`               | n/a  | Token-authenticated JSON API for the mobile keyboard client                           |
 | [`client_area`](apps/client_area/README.md)     | `/client-area/`                | Yes  | Advisor client area: profiles, programs, measurements, products, academy              |
-| [`client_api`](apps/client_api/README.md)       | `/api/client/`                 | n/a  | Token-authenticated JSON API for the Fam Fit client app                           |
 
 A `—` prefix means the app owns no URLConf. `core` has no `urls.py`: its handful of views are
 registered one by one at the site root in `Platform/urls.py` (`/sw.js`, `/share-preview/`,
@@ -217,7 +215,7 @@ during the Docker image build, and are served by Nginx.
 | Service                  | Owner app                                                                                                   | Notes                                                           |
 | ------------------------ | ----------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------- |
 | Stripe                   | `[pricing](apps/pricing/README.md)`                                                                         | Checkout, Customer Portal, 8 webhook events                     |
-| Firebase Cloud Messaging | `[core](apps/core/README.md)`, `[main](apps/main/README.md)`, `[keyboard_api](apps/keyboard_api/README.md)` | Web Push and silent push for mobile sync                        |
+| Firebase Cloud Messaging | `[core](apps/core/README.md)`, `[main](apps/main/README.md)` | Web Push and silent push for mobile sync                        |
 | Redis                    | `[core](apps/core/README.md)`                                                                               | Cache, notification feed, processing locks, search index        |
 | Celery                   | multiple                                                                                                    | Media transcoding, email, push, downgrade cleanup |
 | ffmpeg                   | `[core](apps/core/README.md)`, `[boards](apps/boards/README.md)`, `[streaming](apps/streaming/README.md)`   | WebP/HLS conversion; bundled in the image                       |
