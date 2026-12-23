@@ -131,8 +131,8 @@ Todos están registrados en `settings.MIDDLEWARE`, en este orden.
 
 **No hay entrada en `AUTHENTICATION_BACKENDS`**, así que aplica el `ModelBackend` por defecto de
 Django. El servicio multi-cuenta almacena `BACKEND_SESSION_KEY` de forma explícita al cambiar de
-cuenta. La API móvil se autentica por separado con su propio esquema de tokens (véase
-paquete `apps/keyboard_api` del repositorio de origen, no en este espejo de documentación)).
+cuenta. La API móvil se autentica por separado con su propio esquema de tokens (véase `apps/keyboard_api`,
+documentado solo en el repositorio privado de la plataforma).
 
 Módulos de soporte:
 

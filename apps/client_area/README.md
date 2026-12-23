@@ -5,7 +5,7 @@
 Advisor-side **client area**: nutrition/sport programs, access codes, measurements, progress photos,
 nutritional products and the academy of each client. Consumers are `ClientProfile` rows linked to a
 `communication.Contact`, not `users.User` nodes in the sponsor tree. The Fam Fit native app reads
-this data through the Fam Fit client JSON API (`apps/client_api` in the origin repository).
+this data through `apps/client_api` (documented only in the private platform repository).
 
 Relationship to the core apps:
 
@@ -142,7 +142,7 @@ Never `date.today()`:
 
 - Each `ClientProgramEntry` is a row (date + one cell per column); the client always gets the
   **latest file of each column**: the newest non-empty cell by row date, then row id. That is what
-  the Fam Fit `/program/` endpoint returns (see the origin `apps/client_api` package).
+  the Fam Fit `/program/` endpoint returns (see the `client_api` README).
 - **Nuevo programa** (`add_program_entry`) adds an empty row dated today.
 - `set_program_file(entry, slot, ...)` fills or replaces a cell with an upload (stored in the
   column's board folder, see [Board storage](#board-storage)) or a picked board item, and re-dates

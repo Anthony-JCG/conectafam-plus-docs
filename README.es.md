@@ -65,7 +65,7 @@ y hasta dónde llega una degradación.
    ┌───────────────┬───────────────┼───────────────┬───────────────┐
    │               │               │               │               │
  boards        challenge      communication      landing         main
- links          pricing         streaming       training      client_area
+ links          pricing         streaming       training      keyboard_api
                                    │
                     ┌──────────────▼───────────────┐
                     │  apps/users/  →  User        │  modelo central
@@ -94,7 +94,7 @@ La adopción es progresiva: cada app recibe HTMX en su refactor programado:
 
 | Usa HTMX                                     | No usa HTMX                                                                                              |
 | -------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
-| `boards`, `communication`, `landing`, `main` | `challenge`, `core`, `links`, `pricing`, `streaming`, `training`, `users`, `user_levels` |
+| `boards`, `communication`, `landing`, `main` | `challenge`, `core`, `keyboard_api`, `links`, `pricing`, `streaming`, `training`, `users`, `user_levels` |
 
 
 El contrato compartido lo aporta `core.utils.htmx` (`attach_toast_trigger`, `htmx_error_response`) y
@@ -122,7 +122,9 @@ en el cliente lo consume el ciclo de vida de modales en `static/js/core.js`. El 
 | [`links`](apps/links/README.es.md)                 | `/links/`                      | No   | Link Mate — página link-in-bio                                                                     |
 | [`streaming`](apps/streaming/README.es.md)         | `/streaming/`                  | No   | Sesiones en vivo con vídeo HLS y conversión post-sesión                                            |
 | [`pricing`](apps/pricing/README.es.md)             | `/pricing/`                    | No   | Suscripciones Stripe, Customer Portal, webhooks, add-ons                                           |
+| `keyboard_api`                                     | `/api/keyboard/`               | n/a  | API JSON autenticada por token para el cliente del teclado móvil (docs privadas de la app)         |
 | [`client_area`](apps/client_area/README.es.md)     | `/client-area/`                | Yes  | Área de clientes del asesor: perfiles, programas, medidas, productos, academia                     |
+| `client_api`                                       | `/api/client/`                 | n/a  | API JSON autenticada por token para la app de clientes Fam Fit (docs privadas de la app)           |
 
 Un prefijo `—` indica que la app no posee URLConf. `core` no tiene `urls.py`: sus pocas vistas se
 registran una a una en la raíz del sitio en `Platform/urls.py` (`/sw.js`, `/share-preview/`,
@@ -216,7 +218,7 @@ durante el build de la imagen Docker y los sirve Nginx.
 | Servicio                 | App responsable                                                                                             | Notas                                                            |
 | ------------------------ | ----------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------- |
 | Stripe                   | [`pricing`](apps/pricing/README.es.md)                                                                         | Checkout, Customer Portal, 8 eventos de webhook                  |
-| Firebase Cloud Messaging | [`core`](apps/core/README.es.md), [`main`](apps/main/README.es.md) | Web Push y push silencioso para sync móvil                |
+| Firebase Cloud Messaging | [`core`](apps/core/README.es.md), [`main`](apps/main/README.es.md), `keyboard_api` | Web Push y push silencioso para sync móvil                |
 | Redis                    | [`core`](apps/core/README.es.md)                                                                               | Caché, feed de notificaciones, locks de procesamiento, índice de búsqueda |
 | Celery                   | varias                                                                                                      | Transcodificación, email, push, limpieza de degradación |
 | ffmpeg                   | [`core`](apps/core/README.es.md), [`boards`](apps/boards/README.es.md), [`streaming`](apps/streaming/README.es.md) | Conversión WebP/HLS; incluido en la imagen                   |
