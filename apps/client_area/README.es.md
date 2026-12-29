@@ -28,7 +28,7 @@ Relación con las apps núcleo:
 | Modelo | Relaciones y campos |
 |---|---|
 | `ClientProfile` | OneToOne → `communication.Contact`. `access_code` único, `access_status` (`none` / `pending` / `active` / `deactivated`) y `time_zone` (zona IANA del dispositivo, ver [Fechas locales](#fechas-locales)). "Mi perfil" de Fam Fit: `sex` (`male` / `female`), `height_cm`, `sport_days` (0–7), `goal` (texto libre); la fecha de nacimiento es `contact.date_of_birth`. Solo API, no sale en el panel web. |
-| `ClientProgramAssignment` | FK → `ClientProfile`. `start_date`, `duration_days`, `deactivated_at`, `academy_enabled`, `unlocked_through_day` (día del programa alcanzado en periodos anteriores). La fecha de fin se calcula (`start_date + duration_days`) y no se guarda. Se reutiliza en cada renovación. |
+| `ClientProgramAssignment` | FK → `ClientProfile`. `start_date`, `duration_days` (1–365 al activar; el modelo usa 90 por defecto), `deactivated_at`, `academy_enabled`, `unlocked_through_day` (día del programa alcanzado en periodos anteriores). La fecha de fin se calcula (`start_date + duration_days`) y no se guarda. Se reutiliza en cada renovación. |
 | `ClientProgramEntry` | Fila de la tabla Programa: FK → asignación (`program_entries`); `assigned_on` (por defecto `timezone.localdate`). Ordenadas de más nueva a más antigua (`-assigned_on`, `-pk`). |
 | `ClientProgramFile` | Una celda: FK → fila (`files`); hueco `nutrition` / `sport` / `other`, único por fila; FK → `BoardItem` (el archivo; lo que se sube se convierte en elemento del board). |
 | `ClientProduct` | FK → asignación; `recorded_on`, `products`, `observations`. Solo texto, sin elemento de board. |
@@ -86,7 +86,9 @@ Un programa programado o activo está **en curso** (`assignment_is_running`, `as
   debajo de la solicitud, con la fecha de inicio y la duración. Por defecto: el hoy del cliente
   (`local_today()`) y `proposed_duration_days`, es decir, la duración del propio programa
   (también si ya terminó); si no tiene, la del último programa iniciado; y si tampoco, la del modelo
-  (90). Al confirmar se activa la asignación de trabajo (la misma en una renovación) con
+  (90). `ProgramPeriodForm` admite una duración de
+  `PROGRAM_DURATION_DAYS_MIN`–`PROGRAM_DURATION_DAYS_MAX` (1–365); un periodo no válido vuelve a
+  pintar el formulario (200). Al confirmar se activa la asignación de trabajo (la misma en una renovación) con
   `activate_program`, que además acepta la solicitud. Si el programa está en curso (activo o
   programado), sus fechas siguen bloqueadas y solo se acepta la solicitud (sin 422).
 
@@ -430,7 +432,7 @@ Prefijo de URL: **`/client-area/`**
   enlace, el texto y el adjunto. Cada fila tiene el mismo widget de disponibilidad,
   que se guarda al cambiarlo (al marcar Siempre o al escribir un día), y un botón de borrar con
   `hx-confirm`.
-- **Progreso** — `ProgramPeriodForm` (fecha de inicio y duración; la fecha de fin la calcula
+- **Progreso** — `ProgramPeriodForm` (fecha de inicio y duración 1–365; la fecha de fin la calcula
   `client_area_tools.js` al momento y nunca se envía). En borrador: **Activar**. Activo: solo
   **Desactivar**; la fecha de inicio y la duración son de solo lectura.
 ### Bloque de solicitudes del home

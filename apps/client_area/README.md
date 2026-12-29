@@ -27,7 +27,7 @@ Relationship to the core apps:
 | Model | Relationships and fields |
 |---|---|
 | `ClientProfile` | OneToOne → `communication.Contact`. Unique `access_code`, `access_status` (`none` / `pending` / `active` / `deactivated`), `time_zone` (device IANA zone, see [Local dates](#local-dates)). Fam Fit "Mi perfil": `sex` (`male` / `female`), `height_cm`, `sport_days` (0–7), `goal` (free text); the birth date is `contact.date_of_birth`. API only, not in the web pane. |
-| `ClientProgramAssignment` | FK → `ClientProfile`. `start_date`, `duration_days`, `deactivated_at`, `academy_enabled`, `unlocked_through_day` (program day reached in previous periods). The end date is derived (`start_date + duration_days`), never stored. Reused on every renewal. |
+| `ClientProgramAssignment` | FK → `ClientProfile`. `start_date`, `duration_days` (1–365 on activate; model default 90), `deactivated_at`, `academy_enabled`, `unlocked_through_day` (program day reached in previous periods). The end date is derived (`start_date + duration_days`), never stored. Reused on every renewal. |
 | `ClientProgramEntry` | Row of the Programa table: FK → assignment (`program_entries`); `assigned_on` (defaults to `timezone.localdate`). Ordered newest first (`-assigned_on`, `-pk`). |
 | `ClientProgramFile` | One cell: FK → entry (`files`); slot `nutrition` / `sport` / `other`, unique per entry; FK → `BoardItem` (the file; uploads become board items). |
 | `ClientProduct` | FK → assignment; `recorded_on`, `products`, `observations`. Plain text, no board item. |
@@ -82,7 +82,9 @@ Scheduled and active programs are **running** (`assignment_is_running`, `assignm
   open the same inline form (`client-area-accept-request-form.html`) in a Bootstrap collapse under
   the request, with the start date and duration. Defaults: the client's today (`local_today()`) and
   `proposed_duration_days`: the program's own (also after it ended), else the latest started
-  program's, else the model default (90). Confirming activates the working assignment (the same one
+  program's, else the model default (90). `ProgramPeriodForm` accepts a duration of
+  `PROGRAM_DURATION_DAYS_MIN`–`PROGRAM_DURATION_DAYS_MAX` (1–365); an invalid period re-renders
+  the form (200). Confirming activates the working assignment (the same one
   on a renewal) with `activate_program`, which also accepts the request. If the program is running
   (active or scheduled), its period stays locked and only the request is accepted (no 422).
 
@@ -405,7 +407,7 @@ URL prefix: **`/client-area/`**
   drops the inactive one and requires some content. `add_lessons` creates one element with the
   link, the text and the attachment. Each row has the same availability widget, saved on change
   (a checked Siempre or a typed day), and an `hx-confirm` delete.
-- **Progreso** — `ProgramPeriodForm` (start date, duration; the end date is computed live by
+- **Progreso** — `ProgramPeriodForm` (start date, duration 1–365; the end date is computed live by
   `client_area_tools.js` and never posted). Draft: **Activar**. Active: only **Desactivar**; the
   start date and duration are read-only.
 ### Home requests block
