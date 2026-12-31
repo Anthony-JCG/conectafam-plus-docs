@@ -1,5 +1,14 @@
 # Changelog
 
+## [7.6.2](https://github.com/Anthony-JCG/conectafam-plus/compare/v7.6.1...v7.6.2) (2026-12-29)
+
+
+### Bug Fixes
+
+* **client_area:** bound program duration days ([#404](https://github.com/Anthony-JCG/conectafam-plus/issues/404)) ([eaf734f](https://github.com/Anthony-JCG/conectafam-plus/commit/eaf734fe8e3f82b57f3a7b02a96b7cdaa61a2fd7))
+* **htmx:** stop debug identifier redeclaration ([#403](https://github.com/Anthony-JCG/conectafam-plus/issues/403)) ([dc39879](https://github.com/Anthony-JCG/conectafam-plus/commit/dc39879390b924722fa77b023c25959f295fcd92))
+* **pwa:** gate notifications on granted permission ([#400](https://github.com/Anthony-JCG/conectafam-plus/issues/400)) ([6b33528](https://github.com/Anthony-JCG/conectafam-plus/commit/6b33528a791ec7b3d0b5b3e56bb9cf6ace546581))
+
 ## [7.6.1](https://github.com/Anthony-JCG/conectafam-plus/compare/v7.6.0...v7.6.1) (2026-12-09)
 
 
